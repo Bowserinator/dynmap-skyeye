@@ -1,0 +1,59 @@
+server:
+  url: "https://dynmap.yourwebsite.com"
+  user_agent: "DynmapSkyeye/0.1 (contact: admin@example.com)"
+  max_concurrent_requests: 4
+  min_request_interval: "100ms"
+  timeout: "20s"
+  backoff:
+    initial: "2s"
+    max: "5m"
+    factor: 2
+    jitter: 0.2
+
+worlds:
+  whitelist: [] # empty = all worlds
+  blacklist: [] # always wins over whitelist
+
+maps:
+  include: {}   # optional, e.g. { world: ["flat", "surface"] }
+  exclude: {}   # optional, e.g. { world: ["surface"] }
+
+sample_rate:    # actual rate = max(value, server updaterate)
+  player_metadata: "2s"
+  world_metadata: "1m"
+  marker_metadata: "10m"
+  player_head_images: "14d"
+  marker_images: "14d"
+  wilderness_world_tiles: "1d"
+  claimed_world_tiles: "1d"
+
+tiles:
+  # Wilderness is any block > blocks_from_claim_is_wilderness from a claim
+  # 0 = most zoomed in, 1 = 2nd most zoomed in, etc..., corresponds to #zs in tile names
+  wilderness_min_z: 2          # finest level kept in wilderness
+  claimed_min_z: 0             # finest level kept near or in claims
+  # wilderness_min_z_3d:       # same as wilderness_min_z but for angled (non top-down) maps; default = wilderness_min_z + 1
+  # claimed_min_z_3d:          # same as claimed_min_z but for angled maps; default = claimed_min_z
+  blocks_from_claim_is_wilderness: 256
+  claim_sets: ["flan.claims"]
+  change_detection: "events+head"   # events | head | hash | events+head
+  storage:
+    mode: "original"           # original | webp | avif | png
+    quality: 85
+
+db:
+  db_path: "./data"
+  image_path: "./data/img"
+
+frontend:
+  host: "127.0.0.1"
+  port: 8772
+  tile_refresh_interval: "5m"
+  player_trail_window: "5m"
+
+maintenance:
+  wal_checkpoint_interval: "15m"
+  prune_interval: "1d"
+  # vacuum_cron: "0 4 * * 0"
+  # tile_retention_versions: 30     # Does not clean if this or below are not specified
+  # tile_retention_max_age: "365d"  # Does not clean if this or above are not specified

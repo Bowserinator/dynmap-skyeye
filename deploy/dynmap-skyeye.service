@@ -1,0 +1,24 @@
+[Unit]
+Description=Dynmap Skyeye Historical Map Archiver
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=skyeye
+Group=skyeye
+WorkingDirectory=/opt/dynmap-skyeye
+Environment=NODE_ENV=production
+Environment=SKYEYE_CONFIG=/etc/dynmap-skyeye/config.yaml
+ExecStart=/usr/bin/npx tsx src/backend/main.ts
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+KillSignal=SIGTERM
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/dynmap-skyeye
+
+[Install]
+WantedBy=multi-user.target

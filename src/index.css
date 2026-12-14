@@ -1,0 +1,255 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled),
+  select:not(:disabled),
+  summary,
+  label:has(input:not(:disabled)),
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+@supports not (scrollbar-width: thin) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #94a3b8;
+  }
+}
+
+.leaflet-container,
+div.vis-tooltip {
+  font-family: inherit;
+}
+
+.leaflet-container.skyeye-leaflet-container {
+  background-color: #000;
+}
+
+.skyeye-checkbox {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: 1px solid #94a3b8;
+  border-radius: 0;
+  background-color: #fff;
+}
+
+.skyeye-checkbox::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background-color: #fff;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  transform: scale(0);
+}
+
+.skyeye-checkbox:checked {
+  border-color: #0f172a;
+  background-color: #0f172a;
+}
+
+.skyeye-checkbox:checked::before {
+  transform: scale(1);
+}
+
+.skyeye-checkbox:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: 1px;
+}
+
+.skyeye-timeline-shell .vis-timeline {
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+}
+
+.skyeye-timeline-shell .vis-time-axis .vis-text {
+  padding: 1px 4px;
+  font-size: 10px;
+  line-height: 12px;
+}
+
+.skyeye-timeline-shell .vis-labelset .vis-label {
+  border-bottom: none;
+  color: #475569;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  font-size: 8px;
+  line-height: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.skyeye-timeline-shell .vis-labelset .vis-label .vis-inner {
+  display: block;
+  padding: 0 6px;
+  height: 10px;
+  line-height: 10px;
+}
+
+.skyeye-timeline-shell .vis-foreground .vis-group {
+  border-bottom: none;
+  padding: 0;
+}
+
+.skyeye-timeline-shell .vis-timeline {
+  background-color: #fafafa;
+}
+
+.skyeye-timeline-shell .vis-panel.vis-top {
+  background-color: #ffffff;
+}
+
+.skyeye-timeline-shell .vis-item.vis-range {
+  background: none;
+  border: none;
+}
+
+.skyeye-timeline-shell .vis-item.vis-range::before {
+  content: '';
+  position: absolute;
+  inset: 2px 0;
+  border-radius: 9999px;
+  background-color: var(--skyeye-tl-color);
+}
+
+.skyeye-timeline-shell .vis-item .vis-item-content {
+  display: block;
+  padding: 0;
+  height: 12px;
+  line-height: 12px;
+  font-size: 0;
+}
+
+.skyeye-timeline-shell .vis-item.skyeye-tl-tiles {
+  --skyeye-tl-color: #0ea5e9;
+}
+
+.skyeye-timeline-shell .vis-item.skyeye-tl-players {
+  --skyeye-tl-color: #10b981;
+}
+
+.skyeye-timeline-shell .vis-item.skyeye-tl-markers {
+  --skyeye-tl-color: #f59e0b;
+}
+
+.skyeye-timeline-shell .vis-item.skyeye-tl-world {
+  --skyeye-tl-color: #8b5cf6;
+}
+
+.skyeye-timeline-shell .vis-item.skyeye-tl-failures {
+  --skyeye-tl-color: #ef4444;
+}
+
+.leaflet-container .leaflet-tile.dynmap-tile-upscaled {
+  image-rendering: pixelated;
+}
+
+.skyeye-btn {
+  border: 1px solid #cbd5e1;
+  border-bottom: 2px solid #94a3b8;
+  background-color: #ffffff;
+  color: #0f172a;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.skyeye-btn:hover:not(:disabled) {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+  border-bottom-color: #64748b;
+}
+
+.skyeye-btn:active:not(:disabled) {
+  background-color: #e2e8f0;
+  border-bottom-color: #94a3b8;
+}
+
+.skyeye-btn-dark {
+  border: 1px solid #1e293b;
+  border-bottom: 2px solid #020617;
+  background-color: #1e293b;
+  color: #ffffff;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.skyeye-btn-dark:hover:not(:disabled) {
+  background-color: #334155;
+  border-color: #334155;
+  border-bottom-color: #0f172a;
+}
+
+.skyeye-btn-dark:active:not(:disabled) {
+  background-color: #0f172a;
+  border-color: #0f172a;
+  border-bottom-color: #020617;
+}
+
+.skyeye-btn-danger {
+  border: 1px solid #fca5a5;
+  border-bottom: 2px solid #ef4444;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.skyeye-btn-danger:hover:not(:disabled) {
+  background-color: #fee2e2;
+  border-color: #f87171;
+  border-bottom-color: #dc2626;
+}
+
+.skyeye-btn-danger:active:not(:disabled) {
+  background-color: #fecaca;
+}
+
+.skyeye-btn:focus-visible,
+.skyeye-btn-dark:focus-visible,
+.skyeye-btn-danger:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: 1px;
+}
+
+.skyeye-btn:disabled,
+.skyeye-btn-dark:disabled,
+.skyeye-btn-danger:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
